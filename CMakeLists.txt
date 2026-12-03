@@ -14,7 +14,7 @@ endif()
 
 # 安装资源目录
 install(DIRECTORY
-  urdf meshes launch rviz
+  urdf meshes launch rviz config
   DESTINATION share/${PROJECT_NAME}/
 )
 
