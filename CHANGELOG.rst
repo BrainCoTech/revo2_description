@@ -3,17 +3,14 @@ Changelog for package revo2_description
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 2.0.0 (2026-12-03)
------------
-* Sync model resources with the integrated ``brainco_hand_ros2/revo2_description`` package; retain package version 1.1.1 and previous release history.
-* Rename hand root links to ``left_hand_base_link`` / ``right_hand_base_link`` and update visualization transforms and RViz frames.
-* Update both hands' centers of mass and inertia tensors to the integrated model; mesh resources are unchanged.
-* Replace the previous thumb origin compensation with the integrated origins. Set thumb metacarpal limit to 1.57 rad and proximal/distal limits to 1.03 rad; set thumb distal mimic multiplier to 1.0.
-* Set the four fingers' distal limits to 1.63 rad and their mimic multipliers to 1.155, replacing the previous per-finger ratios.
-* Add ``revo2_hand.xacro`` for attaching either hand to a parent link with configurable mounting offsets.
-* Add ``revo2.single.system.xacro`` for standalone ros2_control integration with ``revo2_driver``, including mock hardware and tactile polling arguments. This entry point requires the driver package; model-only visualization does not.
-* Add and install initial joint-position configuration and the single-hand RViz configuration.
-* Expand and instantiate hand macros in visualization launch files; declare the existing static-transform publisher dependency on ``tf2_ros``.
-* Regenerate standalone left/right URDF files from the synchronized macros to preserve existing URDF consumers.
+------------------
+* Update left/right hand joint origins, centers of mass and inertia tensors; regenerate standalone URDFs.
+* Set thumb metacarpal limits to 0~1.57 rad and proximal/distal limits to 0~1.03 rad; set thumb distal mimic multiplier to 1.0.
+* Set index, middle, ring and pinky distal limits to 0~1.63 rad and mimic multipliers to 1.155.
+* Rename root links to ``left_hand_base_link`` / ``right_hand_base_link`` and update TF and RViz configurations.
+* Add ``revo2_hand.xacro`` for left/right hand mounting with configurable parent link and mounting pose.
+* Add ``revo2.single.system.xacro`` for single-hand ros2_control integration with ``revo2_driver``, plus initial-position and RViz configurations.
+* Fix visualization launch files to instantiate the hand macros; add the ``tf2_ros`` runtime dependency.
 
 1.1.1 (2026-08-20)
 ------------------
