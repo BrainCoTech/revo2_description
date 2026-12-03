@@ -134,6 +134,15 @@ ros2 launch revo2_description view_revo2_right_hand.launch.py
 
 ## Package Structure
 
+The left/right `.urdf.xacro` files define macros, which the visualization launch files
+explicitly instantiate. The standalone `.urdf` files are regenerated from these macros.
+Use `urdf/revo2_hand.xacro` to attach a hand to another robot; the root links are
+`left_hand_base_link` and `right_hand_base_link`.
+The `urdf/revo2.single.system.xacro` entry point additionally requires `revo2_driver`
+and initial-position/protocol configuration paths. Model-only visualization does not
+require the driver. Default joint positions are installed under `config/`, and
+`rviz/SINGLE.rviz` provides a single-hand system view.
+
 ```
 revo2_description/
 ├── launch/                 # ROS launch files

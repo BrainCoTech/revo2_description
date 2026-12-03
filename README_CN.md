@@ -113,12 +113,19 @@ ros2 launch revo2_description view_revo2_right_hand.launch.py
 │       └── right_thumb_touch_link.STL
 ├── scripts/                      #Docker工具脚本
 │   └── visualize_revo2.sh       #可视化启动脚本
-├── urdf/                         #URDF描述文件
-│   ├── revo2_left_hand.urdf      #左手URDF描述文件
-│   └── revo2_right_hand.urdf     #右手URDF描述文件
+├── config/                       #初始关节位置配置
+│   └── revo2_initial_positions.yaml
+├── urdf/                         #模型宏与系统入口
+│   ├── revo2_left_hand.urdf      #由左手宏生成的独立URDF
+│   ├── revo2_right_hand.urdf     #由右手宏生成的独立URDF
+│   ├── revo2_left_hand.urdf.xacro  #左手模型宏
+│   ├── revo2_right_hand.urdf.xacro #右手模型宏
+│   ├── revo2_hand.xacro          #连接父link的统一挂载宏
+│   └── revo2.single.system.xacro #单手ros2_control系统入口
 ├── rviz/                         #RViz2配置文件
 │   ├── revo2_left_hand.rviz      #左手RViz配置文件
-│   └── revo2_right_hand.rviz     #右手RViz配置文件
+│   ├── revo2_right_hand.rviz     #右手RViz配置文件
+│   └── SINGLE.rviz               #单手系统RViz配置文件
 ├── .docker/                      #Docker支持文件
 │   ├── Dockerfile                #Docker镜像构建文件
 │   └── visualize_revo2.entrypoint.sh  #Docker启动脚本
@@ -127,6 +134,11 @@ ros2 launch revo2_description view_revo2_right_hand.launch.py
 ├── README.md                     #英文说明文档
 └── README_CN.md                  #中文说明文档
 ```
+
+左右手 `.urdf.xacro` 文件仅定义宏；可视化 launch 会显式实例化相应宏。
+挂载到其他机器人时使用 `revo2_hand.xacro`，基座名称为 `left_hand_base_link` / `right_hand_base_link`。
+`revo2.single.system.xacro` 额外依赖 `revo2_driver`，需要传入初始位置及协议配置文件；
+仅运行模型可视化无需安装该驱动。
 
 ## revo2_description话题说明
 如下为该功能包的话题说明。

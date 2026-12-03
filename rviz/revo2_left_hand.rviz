@@ -54,7 +54,7 @@ Visualization Manager:
         Expand Link Details: false
         Expand Tree: false
         Link Tree Style: Links in Alphabetic Order
-        left_base_link:
+        left_hand_base_link:
           Alpha: 1
           Show Axes: false
           Show Trail: false
@@ -172,7 +172,7 @@ Visualization Manager:
       Frame Timeout: 15
       Frames:
         All Enabled: true
-        left_base_link:
+        left_hand_base_link:
           Value: true
         left_index_distal_link:
           Value: true
@@ -225,7 +225,7 @@ Visualization Manager:
       Show Names: true
       Tree:
         world:
-          left_base_link:
+          left_hand_base_link:
             left_index_proximal_link:
               left_index_distal_link:
                 left_index_tip_link:
@@ -262,7 +262,7 @@ Visualization Manager:
   Enabled: true
   Global Options:
     Background Color: 48; 48; 48
-    Fixed Frame: left_base_link
+    Fixed Frame: left_hand_base_link
     Frame Rate: 30
   Name: root
   Tools:
