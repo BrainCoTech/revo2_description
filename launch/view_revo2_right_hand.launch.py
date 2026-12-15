@@ -1,8 +1,11 @@
 from launch import LaunchDescription, LaunchContext
 from launch.actions import DeclareLaunchArgument, OpaqueFunction
+from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
 from ament_index_python.packages import get_package_share_directory
 import os
+import xacro
+from xml.sax.saxutils import quoteattr
 
 
 def generate_launch_description():
@@ -18,9 +21,15 @@ def generate_launch_description():
     def _spawn_nodes(context: LaunchContext):
         pkg = context.launch_configurations.get("description_package", "revo2_description")
         share_dir = get_package_share_directory(pkg)
-        urdf_path = os.path.join(share_dir, "urdf", "revo2_right_hand.urdf")
-        with open(urdf_path, "r", encoding="utf-8") as f:
-            urdf_text = f.read()
+        xacro_path = os.path.join(share_dir, "urdf", "revo2_right_hand.urdf.xacro")
+        # The model file defines a macro; instantiate it for standalone viewing.
+        model = xacro.parse(
+            '<robot name="revo2_right_hand" xmlns:xacro="http://www.ros.org/wiki/xacro">'
+            f'<xacro:include filename={quoteattr(xacro_path)}/>'
+            '<xacro:revo2_right_hand/></robot>'
+        )
+        xacro.process_doc(model)
+        urdf_text = model.toprettyxml(indent="  ")
 
         robot_description = {"robot_description": urdf_text}
         rviz_config_file = os.path.join(share_dir, "rviz", "revo2_right_hand.rviz")
@@ -41,7 +50,7 @@ def generate_launch_description():
             package="tf2_ros",
             executable="static_transform_publisher",
             name="world_to_right_base_link",
-            arguments=["0", "0", "0", "0", "0", "0", "world", "right_base_link"],
+            arguments=["0", "0", "0", "0", "0", "0", "world", "right_hand_base_link"],
         )
 
         rviz_node = Node(

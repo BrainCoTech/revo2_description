@@ -2,6 +2,16 @@
 Changelog for package revo2_description
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+2.0.0 (2026-12-03)
+------------------
+* Update left/right hand joint origins, centers of mass and inertia tensors; regenerate standalone URDFs.
+* Set thumb metacarpal limits to 0~1.57 rad and proximal/distal limits to 0~1.03 rad; set thumb distal mimic multiplier to 1.0.
+* Set index, middle, ring and pinky distal limits to 0~1.63 rad and mimic multipliers to 1.155.
+* Rename root links to ``left_hand_base_link`` / ``right_hand_base_link`` and update TF and RViz configurations.
+* Add ``revo2_hand.xacro`` for left/right hand mounting with configurable parent link and mounting pose.
+* Add ``revo2.single.system.xacro`` for single-hand ros2_control integration with ``revo2_driver``, plus initial-position and RViz configurations.
+* Fix visualization launch files to instantiate the hand macros; add the ``tf2_ros`` runtime dependency.
+
 1.1.1 (2026-08-20)
 ------------------
 * Align thumb abduction limit to 0~89 deg and MCP limit to 0~60 deg with current mass-production version (20260818)
