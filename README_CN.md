@@ -137,7 +137,7 @@ ros2 launch revo2_description view_revo2_right_hand.launch.py
 
 左右手 `.urdf.xacro` 文件仅定义宏；可视化 launch 会显式实例化相应宏。
 挂载到其他机器人时使用 `revo2_hand.xacro`，基座名称为 `left_hand_base_link` / `right_hand_base_link`。
-`revo2.single.system.xacro` 额外依赖 `revo2_driver`，需要传入初始位置及协议配置文件；
+`revo2.single.system.xacro` 额外依赖 `brainco_hand_driver`，需要传入初始位置及协议配置文件；
 仅运行模型可视化无需安装该驱动。
 
 ## revo2_description话题说明

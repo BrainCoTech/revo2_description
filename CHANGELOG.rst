@@ -2,6 +2,13 @@
 Changelog for package revo2_description
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+2.0.1 (2026-12-18)
+------------------
+* Resolve the single-hand ros2_control include through the published
+  ``brainco_hand_driver`` package. Model-only visualization remains independent.
+* Update the English and Chinese integration instructions. Joint geometry,
+  limits and mimic parameters are unchanged from 2.0.0.
+
 2.0.0 (2026-12-03)
 ------------------
 * Update left/right hand joint origins, centers of mass and inertia tensors; regenerate standalone URDFs.
